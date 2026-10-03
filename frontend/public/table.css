@@ -957,8 +957,8 @@ body.table-page {
 
 /* Beside the fan of the seat it belongs to: left of it, level with its cards
    and close, or below it, centred. */
-.taken-left { right: calc(100% + 8px); bottom: 0; }
-.taken-below { top: calc(100% + 12px); left: 50%; margin-left: calc(var(--card-w-small) / -2 - 9px); }
+.taken-left { right: calc(100% + 19px); bottom: 0; }
+.taken-below { top: calc(100% + 23px); left: 50%; margin-left: calc(var(--card-w-small) / -2 - 9px); }
 
 .taken .card {
   position: absolute;
