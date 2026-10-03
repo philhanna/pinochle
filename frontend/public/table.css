@@ -681,7 +681,10 @@ body.table-page {
   max-width: calc(100% - 32px);
   padding: 6px 16px;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  /* Exactly half the band's height (half the line, the padding, the border),
+     not the usual 999px: Firefox, drawing an oversized radius on the GPU
+     inside the scaled stage, left stray straight lines past the round ends. */
+  border-radius: calc(1.1em + 7px);
   background: var(--panel);
   text-align: left;
 }
