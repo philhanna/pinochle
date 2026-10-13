@@ -383,6 +383,109 @@ backup: the system intentionally has no persistent game storage. Monitor free
 disk space because old Docker image layers and container logs accumulate even
 though game data does not.
 
+## Deploy to Google Cloud Run
+
+> **Unverified.** The image has been run locally the way Cloud Run runs it
+> (`PORT=8080`, linux/amd64), but not yet deployed to a Google Cloud project.
+
+Cloud Run runs the same image with no proxy or TLS to manage: it serves the
+game at an HTTPS `run.app` address and passes Server-Sent Events through
+unbuffered. The image listens on whatever `PORT` the platform sets.
+
+Because every game lives in one process's memory, the service is deployed with
+settings that differ from Cloud Run's defaults:
+
+| Setting | Why |
+| --- | --- |
+| `--min-instances 1 --max-instances 1` | Exactly one copy: never a second with its own empty game, and never scaled to zero, which would end the game |
+| `--no-cpu-throttling` | Computer moves and trick clears run on timers between requests |
+| `--timeout 3600` | An event stream is cut after an hour at most; the client reconnects and resumes by itself |
+| `--allow-unauthenticated` | Players reach the table with their join links; the game's own tokens guard it |
+
+An always-on instance is billed continuously, idle or not. To stop paying
+between game nights, set `--min-instances 0`; the first visit then starts a
+fresh, empty server.
+
+### One-time setup
+
+Install the [gcloud CLI](https://cloud.google.com/sdk/docs/install), sign in,
+and choose a project and region:
+
+```console
+gcloud auth login
+export GCP_PROJECT=your-project-id
+export GCP_REGION=us-central1
+```
+
+Enable the services, create a Docker repository in Artifact Registry, and let
+Docker push to it:
+
+```console
+gcloud services enable run.googleapis.com artifactregistry.googleapis.com \
+  secretmanager.googleapis.com --project "$GCP_PROJECT"
+gcloud artifacts repositories create pinochle --repository-format docker \
+  --location "$GCP_REGION" --project "$GCP_PROJECT"
+gcloud auth configure-docker "$GCP_REGION-docker.pkg.dev"
+```
+
+Store the admin token in Secret Manager rather than in an environment variable,
+and let the service's runtime account (the Compute Engine default service
+account, unless you choose another) read it:
+
+```console
+openssl rand -base64 24 | tr -d '\n' | gcloud secrets create pinochle-admin-token \
+  --data-file - --project "$GCP_PROJECT"
+number=$(gcloud projects describe "$GCP_PROJECT" --format 'value(projectNumber)')
+gcloud secrets add-iam-policy-binding pinochle-admin-token --project "$GCP_PROJECT" \
+  --member "serviceAccount:$number-compute@developer.gserviceaccount.com" \
+  --role roles/secretmanager.secretAccessor
+```
+
+Read it back when you need it for the console:
+
+```console
+gcloud secrets versions access latest --secret pinochle-admin-token --project "$GCP_PROJECT"
+```
+
+### Deploy
+
+```console
+make gcp-deploy
+```
+
+`scripts/gcp_deploy.sh` builds the image for linux/amd64, tags it with the
+package version and commit (`1.6.2-dcfdde3`), pushes it, and deploys it with
+the settings above. It sets `PINOCHLE_PUBLIC_BASE_URL` to the service's
+`run.app` address, so join links are right from the first deploy. Other
+variables it reads, with their defaults:
+
+| Variable | Default |
+| --- | --- |
+| `GCP_REGION` | `us-central1` |
+| `GCP_REPO` | `pinochle` |
+| `GCP_SERVICE` | `pinochle` |
+| `GCP_SECRET` | `pinochle-admin-token` |
+| `IMAGE_TAG` | `<version>-<short commit>` |
+| `PINOCHLE_PUBLIC_BASE_URL` | the service's `run.app` URL; set it when using a custom domain |
+
+Table defaults from `.env` are not sent; add them to the service with
+`gcloud run services update pinochle --update-env-vars ...`, and they carry
+over to later deploys.
+
+Open `<service URL>/admin` to sign in. Check that the server is up with
+`curl <service URL>/`, not `/healthz`: Cloud Run reserves URL paths ending in
+`z` and answers them itself, so `/healthz` returns a Google 404 from outside
+even though the server is healthy.
+
+As with any deployment, a new revision replaces the running instance and ends
+any game in progress, so deploy between games. To roll back, route traffic to
+the previous revision:
+
+```console
+gcloud run services update-traffic pinochle --to-revisions REVISION=100 \
+  --region "$GCP_REGION" --project "$GCP_PROJECT"
+```
+
 ## Common problems
 
 **`/` or `/admin` returns 404.** Verify that you are running a freshly built

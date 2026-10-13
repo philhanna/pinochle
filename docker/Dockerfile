@@ -36,14 +36,18 @@ COPY --from=frontend /build/dist ./frontend/dist
 RUN useradd --system --uid 10001 --create-home pinochle
 USER pinochle
 
+# Uvicorn listens on $PORT when the platform sets one (Cloud Run sets 8080)
+# and on 8000 otherwise, which is what compose.yaml maps.
+ENV PORT=8000
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD python -c "import urllib.request,sys; \
-sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=2).status==200 else 1)"
+  CMD python -c "import os,urllib.request,sys; \
+sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ['PORT'],timeout=2).status==200 else 1)"
 
 # --workers 1 is mandatory, not a default: a second worker would hold a
 # second, empty in-memory game state and a second SSE hub (design.md §4.7).
-CMD ["uvicorn", "pinochle.web.main:app", \
-     "--host", "0.0.0.0", "--port", "8000", \
-     "--workers", "1", "--timeout-keep-alive", "75", "--no-access-log"]
+# The shell form expands $PORT; exec hands uvicorn PID 1, so it gets SIGTERM.
+CMD exec uvicorn pinochle.web.main:app \
+    --host 0.0.0.0 --port "$PORT" \
+    --workers 1 --timeout-keep-alive 75 --no-access-log

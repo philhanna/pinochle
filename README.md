@@ -75,6 +75,9 @@ For Docker, first copy `.env.example` to `.env` and set a private
 container binds to `127.0.0.1:8000` by default; see
 [Docker deployment](docs/docker-usage.md) for a reverse proxy or transferring
 the image to another server.
+To run it on Google Cloud Run, see
+[Deploy to Google Cloud Run](docs/docker-usage.md#deploy-to-google-cloud-run)
+(`make gcp-deploy`).
 
 A seat's join link is the only copy of its token, so keep it until the game
 is over. A dropped connection reconnects by itself, and reopening the link —

@@ -6,7 +6,7 @@ PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 TSC ?= npx -y -p typescript@5 tsc
 
 .DEFAULT_GOAL := help
-.PHONY: help test test-py test-fe test-browser build watch dev dev-fast seed seed-watch seed-all record docker docker-logs docker-down clean
+.PHONY: help test test-py test-fe test-browser build watch dev dev-fast seed seed-watch seed-all record docker docker-logs docker-down gcp-deploy clean
 
 help:  ## List the available targets
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -58,6 +58,9 @@ docker-logs:  ## Follow the container log
 
 docker-down:  ## Stop and remove the container
 	docker compose --env-file .env -f docker/compose.yaml down
+
+gcp-deploy:  ## Build, push and deploy to Cloud Run (needs GCP_PROJECT)
+	./scripts/gcp_deploy.sh
 
 clean:  ## Remove build and test artefacts
 	rm -rf frontend/dist .pytest_cache

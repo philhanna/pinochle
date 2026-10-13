@@ -1199,9 +1199,11 @@ Two stages:
    user, and has a `urllib`-based `HEALTHCHECK` on `/healthz`.
 
 ```
-CMD ["uvicorn", "pinochle.web.main:app", "--host", "0.0.0.0", "--port", "8000",
-     "--workers", "1", "--timeout-keep-alive", "75", "--no-access-log"]
+CMD exec uvicorn pinochle.web.main:app --host 0.0.0.0 --port "$PORT" \
+    --workers 1 --timeout-keep-alive 75 --no-access-log
 ```
+
+`PORT` defaults to `8000` in the image; Cloud Run overrides it with `8080`.
 
 `--workers 1` is load-bearing (§4.7). `--timeout-keep-alive 75` exceeds the
 keepalive interval. `--no-access-log` keeps stream URLs, which carry a token,
@@ -1251,6 +1253,15 @@ A proxy must not buffer or compress `text/event-stream`. The server sends
 hold for a long time. The proxy's access log should omit or strip the `t`
 query parameter. `docs/docker-usage.md` gives a complete Caddy-fronted VPS
 deployment.
+
+### 10.6 Google Cloud Run
+
+`scripts/gcp_deploy.sh` (`make gcp-deploy`) pushes the image to Artifact
+Registry and deploys it with one instance at minimum and maximum, CPU
+always allocated, and a one-hour request timeout, so that the single
+in-memory game is neither duplicated, discarded nor starved between requests.
+The admin token comes from Secret Manager. `docs/docker-usage.md` gives the
+one-time project setup.
 
 ---
 
