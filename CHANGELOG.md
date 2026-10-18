@@ -3,6 +3,23 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning].
 The format is based on [Keep a Changelog].
 
+## [1.7.0] - 2026-10-18
+
+### Added
+- The Docker image can be deployed to Google Cloud Run: it listens on
+  `$PORT`, and `make gcp-deploy` (`scripts/gcp_deploy.sh`) builds, pushes,
+  and deploys it; `docs/docker-usage.md` describes the one-time setup
+
+### Changed
+- The trick piles sit a little further from their hands
+- The notice band's ends are rounded with an exact radius
+
+### Fixed
+- Event streams now close when a game ends or is abandoned, and the admin
+  console closes the previous game's stream before watching another, so
+  idle streams no longer exhaust the browser's connections and stop card
+  images from loading
+
 ## [1.6.2] - 2026-09-27
 
 ### Changed
@@ -566,6 +583,7 @@ Start of Go version
 [Semantic Versioning]: http://semver.org
 [Keep a Changelog]: http://keepachangelog.com
 [Unreleased]: https://github.com/philhanna/pinochle/compare/1.6.2..HEAD
+[1.7.0]: https://github.com/philhanna/pinochle/compare/1.6.2..1.7.0
 [1.6.2]: https://github.com/philhanna/pinochle/compare/1.6.1..1.6.2
 [1.6.1]: https://github.com/philhanna/pinochle/compare/1.6.0..1.6.1
 [1.6.0]: https://github.com/philhanna/pinochle/compare/1.5.4..1.6.0
