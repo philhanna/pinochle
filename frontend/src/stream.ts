@@ -64,6 +64,9 @@ export function openStream(url: string, handlers: StreamHandlers): EventSource {
         handlers.onError(`Unparseable ${type} frame.`);
       } else {
         handlers.onFrame(frame);
+        if (FINAL_FRAMES.has(frame.type)) {
+          source.close();
+        }
       }
     });
   }
@@ -82,6 +85,17 @@ export function openStream(url: string, handlers: StreamHandlers): EventSource {
 
   return source;
 }
+
+/**
+ * Frames after which a game has nothing more to say.
+ *
+ * The stream is closed on them rather than left open. Over HTTP/1.1 a
+ * browser allows only six connections to one host, shared by every tab, and
+ * an idle stream holds one for as long as its tab is open: a finished game's
+ * table and console, left open beside the next game's, starve that game of
+ * connections until its card images can no longer load.
+ */
+const FINAL_FRAMES = new Set<string>(["game_over", "game_abandoned"]);
 
 /**
  * Decode one frame's JSON, or null if it is not a frame at all.

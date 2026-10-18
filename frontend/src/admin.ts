@@ -34,6 +34,8 @@ interface Console_ {
   token: () => string;
   game: CreatedGame | null;
   log: LogView | null;
+  /** The stream of the game being watched, closed when another replaces it. */
+  stream: EventSource | null;
 }
 
 main();
@@ -47,7 +49,7 @@ function main(): void {
   }
 
   tokenField.value = resolveAdminToken();
-  const state: Console_ = { token: () => tokenField.value.trim(), game: null, log: null };
+  const state: Console_ = { token: () => tokenField.value.trim(), game: null, log: null, stream: null };
 
   // The form is born holding the defaults written into admin.html, and asks
   // the server for the operator's own as soon as it can authenticate. A
@@ -286,7 +288,8 @@ function watch(state: Console_): void {
     return;
   }
   state.log = createLog(panel);
-  openStream(adminStreamUrl(state.game.game_id, state.token()), {
+  state.stream?.close();
+  state.stream = openStream(adminStreamUrl(state.game.game_id, state.token()), {
     onFrame: (frame) => {
       state.log?.append(frame);
       if (TABLE_FRAMES.has(frame.type)) {
