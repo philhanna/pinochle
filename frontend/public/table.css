@@ -491,6 +491,12 @@ body.table-page {
 .summary tr.bid-team td { color: var(--ns); font-weight: 600; }
 .summary.over h2 { color: var(--accent); }
 
+/* The round summary and the game-over panel are drawn at one and a half times
+   the size of the other panels, window and contents alike. A transform rather
+   than scaled lengths, so there is one number to change; each grows about its
+   own middle, which is #centre's. */
+.summary { transform: scale(1.5); }
+
 /* --- Scoreboard (UI-13, UI-14, UI-14a) ---------------------------------- */
 
 /* Scores, meld and the bidding, in one panel in the corner — the one part of
