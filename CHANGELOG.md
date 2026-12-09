@@ -590,24 +590,4 @@ Start of Go version
 [Keep a Changelog]: http://keepachangelog.com
 [Unreleased]: https://github.com/philhanna/pinochle/compare/1.7.1..HEAD
 [1.7.1]: https://github.com/philhanna/pinochle/compare/1.7.0..1.7.1
-[1.7.0]: https://github.com/philhanna/pinochle/compare/1.6.2..1.7.0
-[1.6.2]: https://github.com/philhanna/pinochle/compare/1.6.1..1.6.2
-[1.6.1]: https://github.com/philhanna/pinochle/compare/1.6.0..1.6.1
-[1.6.0]: https://github.com/philhanna/pinochle/compare/1.5.4..1.6.0
-[1.5.4]: https://github.com/philhanna/pinochle/compare/1.5.3..1.5.4
-[1.5.3]: https://github.com/philhanna/pinochle/compare/1.5.2..1.5.3
-[1.5.2]: https://github.com/philhanna/pinochle/compare/1.5.1..1.5.2
-[1.5.1]: https://github.com/philhanna/pinochle/compare/1.5.0..1.5.1
-[1.5.0]: https://github.com/philhanna/pinochle/compare/1.4.0..1.5.0
-[1.4.0]: https://github.com/philhanna/pinochle/compare/1.3.0..1.4.0
-[1.3.0]: https://github.com/philhanna/pinochle/compare/1.2.0..1.3.0
-[1.2.0]: https://github.com/philhanna/pinochle/compare/1.1.0..1.2.0
-[1.1.0]: https://github.com/philhanna/pinochle/compare/1.0.0..1.1.0
-[1.0.0]: https://github.com/philhanna/pinochle/compare/1.0.0-RC1..1.0.0
-[1.0.0-RC1]: https://github.com/philhanna/pinochle/compare/0.5.0..1.0.0-RC1
-[0.5.0]: https://github.com/philhanna/pinochle/compare/0.4.0..0.5.0
-[0.4.0]: https://github.com/philhanna/pinochle/compare/0.3.0..0.4.0
-[0.3.0]: https://github.com/philhanna/pinochle/compare/0.2.0..0.3.0
-[0.2.0]: https://github.com/philhanna/pinochle/compare/0.1.0..0.2.0
-[0.1.0]: https://github.com/philhanna/pinochle/compare/0.0.0..0.1.0
-[0.0.0]: https://github.com/philhanna/pinochle/compare/b4aba0b..0.0.0
+[1.7.0]: https://github.com/philhanna/pinochle/releases/tag/1.7.0
