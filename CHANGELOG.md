@@ -590,4 +590,24 @@ Start of Go version
 [Keep a Changelog]: http://keepachangelog.com
 [Unreleased]: https://github.com/philhanna/pinochle/compare/1.7.1..HEAD
 [1.7.1]: https://github.com/philhanna/pinochle/compare/1.7.0..1.7.1
-[1.7.0]: https://github.com/philhanna/pinochle/releases/tag/1.7.0
+[1.7.0]: https://github.com/philhanna/pinochle/compare/4a13773..1.7.0
+[1.6.2]: https://github.com/philhanna/pinochle/compare/f0ff0e0..4a13773
+[1.6.1]: https://github.com/philhanna/pinochle/compare/7ec7546..f0ff0e0
+[1.6.0]: https://github.com/philhanna/pinochle/compare/900bbd6..7ec7546
+[1.5.4]: https://github.com/philhanna/pinochle/compare/46c10f9..900bbd6
+[1.5.3]: https://github.com/philhanna/pinochle/compare/b1d0afb..46c10f9
+[1.5.2]: https://github.com/philhanna/pinochle/compare/17a57c1..b1d0afb
+[1.5.1]: https://github.com/philhanna/pinochle/compare/06ee766..17a57c1
+[1.5.0]: https://github.com/philhanna/pinochle/compare/ea63ad5..06ee766
+[1.4.0]: https://github.com/philhanna/pinochle/compare/7474678..ea63ad5
+[1.3.0]: https://github.com/philhanna/pinochle/compare/5954fb6..7474678
+[1.2.0]: https://github.com/philhanna/pinochle/compare/f6747a4..5954fb6
+[1.1.0]: https://github.com/philhanna/pinochle/compare/4b75c42..f6747a4
+[1.0.0]: https://github.com/philhanna/pinochle/compare/63f669e..4b75c42
+[1.0.0-RC1]: https://github.com/philhanna/pinochle/compare/6dfb224..63f669e
+[0.5.0]: https://github.com/philhanna/pinochle/compare/0a73cc2..6dfb224
+[0.4.0]: https://github.com/philhanna/pinochle/compare/a6e6d4d..0a73cc2
+[0.3.0]: https://github.com/philhanna/pinochle/compare/6458028..a6e6d4d
+[0.2.0]: https://github.com/philhanna/pinochle/compare/13ea246..6458028
+[0.1.0]: https://github.com/philhanna/pinochle/compare/726b5df..13ea246
+[0.0.0]: https://github.com/philhanna/pinochle/compare/b4aba0b..726b5df
