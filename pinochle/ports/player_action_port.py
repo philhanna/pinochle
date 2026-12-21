@@ -149,8 +149,8 @@ class PlayerActionPort(ABC):
         Offered to the auction winner alongside ``begin_play``, once the pass
         is done and all four melds are exposed.  Their team loses the contract
         amount and the opponents keep their meld; no trick points are scored,
-        because no trick is played.  Conceding costs less than going set after
-        playing on, which also forfeits the bidding team's meld.
+        because no trick is played.  Conceding costs the bidding team no more than going set after
+        playing on, and denies the opponents any trick points.
 
         Args:
             game_id: Unique identifier of the game session.

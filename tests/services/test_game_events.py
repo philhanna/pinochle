@@ -539,7 +539,7 @@ def test_round_scored_reports_the_whole_breakdown(table):
     assert not scored.tossed_in
 
 
-def test_a_set_team_loses_the_contract_and_its_meld(table):
+def test_a_set_team_loses_only_the_contract(table):
     """FR-63, and FR-66's requirement to say which way it went."""
     service, state, notifier = table
     game_id, winner = expose_meld(service, state)
@@ -553,7 +553,7 @@ def test_a_set_team_loses_the_contract_and_its_meld(table):
         assert bid_line.points_applied == bid_line.round_total
     else:
         assert bid_line.round_total < scored.contract
-        assert bid_line.points_applied == -(scored.contract + bid_line.meld)
+        assert bid_line.points_applied == -scored.contract
 
 
 def test_a_made_contract_is_added_in_full(table):

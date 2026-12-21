@@ -397,7 +397,7 @@ team's point of view:
 > z = (points applied to own team) − (points applied to the other team)
 
 "Points applied" are the points FR-62–FR-64 add to or subtract from each
-team: a set is negative, and a meld is voided when its team takes no trick.
+team: a set is negative (the contract), and a meld is voided when its team takes no trick.
 The differential makes the round zero-sum between teams, which lets search
 use a single value and negate it across teams (§7.3). Partners share z, so
 cooperation is rewarded and nothing else is needed to make partners play as

@@ -357,8 +357,8 @@ Two kinds of waiting stop the game:
   deducted from the bidding team's cumulative score and the opposing team shall
   add their meld. Neither side scores trick points and no last-trick bonus
   arises, because no trick is played.
-- **FR-50d** Tossing in therefore costs the bidding team **less** than playing
-  on and going set, which forfeits the contract *and* their meld (FR-63).
+- **FR-50d** Tossing in therefore costs the bidding team the same as playing
+  on and going set (FR-63), but denies the opposing team any trick points.
 
 ### 3.8 Trick play
 
@@ -396,10 +396,11 @@ Two kinds of waiting stop the game:
 - **FR-62** If the auction-winning team's round total is greater than or equal
   to the contract, that total shall be added to their cumulative score.
 - **FR-63** If the auction-winning team's round total is less than the
-  contract, they are **set**: they score nothing for the round, and the sum of
-  the contract amount and their own meld for the round shall be subtracted from
-  their cumulative score. A team that bids 300, melds 90, and finishes at 260
-  therefore loses 390.
+  contract, they are **set**: they score nothing for the round, and the
+  contract amount shall be subtracted from their cumulative score. Their meld
+  is neither added nor subtracted, since it was never added to the cumulative
+  score ahead of the round total. A team that bids 300, melds 90, and finishes
+  at 260 therefore loses 300.
 - **FR-64** The non-bidding team shall add their meld plus their trick points
   to their cumulative score, **unless their trick points for the round are
   zero**, in which case they shall score zero for the round (meld included).

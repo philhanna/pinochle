@@ -246,7 +246,7 @@ any category needs).
   (`LAST_TRICK_BONUS`).
 - Team round total = recorded meld + card points + last-trick bonus.
 - Bidding team: total ≥ contract → add total; else **set**: subtract
-  `contract + their meld` (bid 300, meld 90, finish 260 → −390).
+  the contract only (bid 300, meld 90, finish 260 → −300).
 - Other team: add meld + trick points, **unless their trick points are zero**,
   then 0 (meld lost).
 - Toss-in (`resolve_toss_in`): bidding team −contract; other team +meld only.

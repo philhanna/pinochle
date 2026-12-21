@@ -61,11 +61,10 @@ def resolve_toss_in(
 ) -> dict[str, int]:
     """Return net points when the bidding team concedes before playing a trick.
 
-    Conceding costs the bidding team the contract and nothing more — unlike
-    going set after playing it out, which costs the contract *and* their meld.
-    Tossing in therefore caps the damage, and is worth doing once a hand is
-    plainly unmakeable.  The opponents keep their meld; no trick points exist
-    for either side, because no trick was played.
+    Conceding costs the bidding team the contract and nothing more, which is
+    also what going set costs.  What tossing in saves is the opponents' trick
+    points: they keep their meld, but no trick points exist for either side,
+    because no trick was played.
 
     Args:
         meld_scores: team_id -> meld recorded after the pass.
@@ -87,8 +86,9 @@ def resolve_round(
     """Return net points awarded to each team for this round.
 
     The bidding team earns their meld + trick points only if they met
-    the contract; otherwise they lose the contract value and their meld
-    (going set). The non-bidding team always keeps meld if they took at
+    the contract; otherwise they lose the contract value (going set).  Their
+    meld is never added to the score ahead of the round total, so there is
+    nothing of it to take back.  The non-bidding team always keeps meld if they took at
     least one trick.
 
     Args:
@@ -106,8 +106,8 @@ def resolve_round(
             if total >= contract:
                 net[team_id] = total
             else:
-                # Going set: lose contract value and meld
-                net[team_id] = -(contract + meld)
+                # Going set: lose the contract value only
+                net[team_id] = -contract
         else:
             # Non-bidding team: keep meld only if they took at least one trick
             if tricks > 0:

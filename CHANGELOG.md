@@ -3,6 +3,12 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning].
 The format is based on [Keep a Changelog].
 
+## [Unreleased]
+
+### Fixed
+- A team that goes set now loses only the contract, not the contract plus
+  its meld, since the meld was never added to its score (issue #5)
+
 ## [1.7.1] - 2026-11-29
 
 ### Changed

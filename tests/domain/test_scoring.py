@@ -67,12 +67,12 @@ def test_resolve_round_bid_met():
 
 
 def test_resolve_round_going_set():
-    """The bidding team should lose contract plus meld when it goes set."""
+    """The bidding team should lose just the contract when it goes set."""
     trick_scores = {"NS": 20, "EW": 70}
     meld_scores = {"NS": 200, "EW": 80}
     # NS bid 300, total = 20 + 200 = 220 < 300 → going set
     net = resolve_round(trick_scores, meld_scores, bid_team_id="NS", contract=300)
-    assert net["NS"] == -(300 + 200)
+    assert net["NS"] == -300
 
 
 def test_resolve_round_non_bidder_no_tricks():
@@ -99,16 +99,16 @@ def test_toss_in_leaves_the_opponents_their_meld():
     assert net["EW"] == 40
 
 
-def test_tossing_in_costs_less_than_going_set():
-    """Conceding caps the loss at the bid; playing on and failing also forfeits meld.
+def test_tossing_in_denies_the_opponents_trick_points():
+    """Conceding costs the bid, as going set does, but the opponents get no tricks.
 
-    This asymmetry is the whole point of the option: once a hand is plainly
-    unmakeable, giving it up is cheaper than proving it.
+    That is the point of the option: once a hand is plainly unmakeable,
+    giving it up keeps the other side from scoring on it.
     """
     meld = {"NS": 90, "EW": 40}
     conceded = resolve_toss_in(meld, bid_team_id="NS", contract=300)
     played_and_failed = resolve_round(
         {"NS": 60, "EW": 190}, meld, bid_team_id="NS", contract=300)
     assert conceded["NS"] == -300
-    assert played_and_failed["NS"] == -390
-    assert conceded["NS"] > played_and_failed["NS"]
+    assert played_and_failed["NS"] == -300
+    assert conceded["EW"] < played_and_failed["EW"]
