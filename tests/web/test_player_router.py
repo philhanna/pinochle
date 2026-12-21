@@ -24,8 +24,10 @@ def start_and_deal(container, game_id: str) -> None:
             continue
         taken = container.admin.positions_taken(game_id)
         free = (i for i in range(container.admin.spread_size(game_id)) if i not in taken)
+        awaiting = container.admin.players_awaiting_draw(game_id)
         for player_id in ["p-north", "p-east", "p-south", "p-west"]:
-            container.actions.draw_for_deal(game_id, player_id, next(free))
+            if player_id in awaiting:
+                container.actions.draw_for_deal(game_id, player_id, next(free))
 
 
 async def test_draw_requires_a_seat_token(container, client):

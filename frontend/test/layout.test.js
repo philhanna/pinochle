@@ -201,6 +201,19 @@ test("a seat must draw until it has drawn", () => {
   assert.deepEqual([...takenPositions(state)].sort((a, b) => a - b), [3, 7]);
 });
 
+test("after a tie only the tied seats must draw", () => {
+  const selection = { phase: "DEALER_SELECTION", current_player_id: null, paused: null, round_number: 0 };
+  const out = applyEvent(seated(), frame("dealer_selection_started", {
+    spread_size: 48, drawers: ["p-west", "p-north"], taken: [],
+  }, selection));
+  assert.equal(mustDraw(out), false, "south did not tie");
+
+  const inn = applyEvent(seated(), frame("dealer_selection_started", {
+    spread_size: 48, drawers: ["p-south", "p-north"], taken: [],
+  }, selection));
+  assert.equal(mustDraw(inn), true);
+});
+
 test("nobody draws outside dealer selection", () => {
   assert.equal(mustDraw(seated()), false);
 });

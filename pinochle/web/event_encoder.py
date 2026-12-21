@@ -91,7 +91,11 @@ def _dealer_selection_started(event: DealerSelectionStarted) -> tuple[str, dict]
     ``taken`` is always empty: this event only fires when a spread is first
     laid out, before anyone has drawn from it.
     """
-    return "dealer_selection_started", {"spread_size": event.spread_size, "taken": []}
+    return "dealer_selection_started", {
+        "spread_size": event.spread_size,
+        "drawers": event.drawers,
+        "taken": [],
+    }
 
 
 def _draw_made(event: DrawMade) -> tuple[str, dict]:

@@ -68,10 +68,13 @@ class _DealerSpread:
 
     Attributes:
         cards: The 48 cards in spread order; an index is a position on the table.
+        drawers: The players who draw from it: everyone on the first spread,
+            and only those who tied on any spread laid out after a tie (FR-14).
         drawn: Which position each player took.
     """
 
     cards: list[Card]
+    drawers: frozenset[str]
     drawn: dict[str, int] = field(default_factory=dict)
 
     def cards_drawn(self) -> dict[str, Card]:
@@ -361,11 +364,7 @@ class GameService(AdminPort, PlayerActionPort):
         the same place as the table it was a moment ago.
         """
         if released.reason is HoldReason.DRAW_TIED:
-            self._reset_spread(game.id)
-            game.emit(DealerSelectionStarted(
-                game_id=game.id,
-                spread_size=self.spread_size(game.id),
-            ))
+            self._relay_spread(game, self._tied_players(game.id))
         elif released.reason is HoldReason.DEALER_SELECTED:
             self._start_round(game)
         elif released.reason is HoldReason.ROUND_SCORED:
@@ -492,11 +491,9 @@ class GameService(AdminPort, PlayerActionPort):
     def start_game(self, game_id: str) -> None:
         """Enter dealer selection, laying out the first face-down spread.
 
-        The spread is laid before the events are published, so that
-        ``DealerSelectionStarted`` can state how many positions it offers.
+        The spread is laid before ``DealerSelectionStarted`` is published, so
+        that the event can state how many positions it offers.
         """
-        self._reset_spread(game_id)
-
         def _start(g: Game) -> None:
             """Close setup and announce the fixed table and the spread."""
             g.start_dealer_selection()
@@ -506,10 +503,7 @@ class GameService(AdminPort, PlayerActionPort):
                 teams=list(g.teams.values()),
                 winning_score=WINNING_SCORE,
             ))
-            g.emit(DealerSelectionStarted(
-                game_id=g.id,
-                spread_size=self.spread_size(g.id),
-            ))
+            self._relay_spread(g, set(g.players))
 
         self._load_save(game_id, _start)
 
@@ -565,6 +559,8 @@ class GameService(AdminPort, PlayerActionPort):
         are necessarily four distinct cards from one deck (FR-12).
         """
         spread = self._spread(game_id)
+        if player_id not in spread.drawers:
+            raise IllegalActionError(f"{player_id} is not drawing from this spread.")
         if not 0 <= position < len(spread.cards):
             raise IllegalActionError(f"Position {position} is not in the spread.")
         if player_id in spread.drawn:
@@ -581,8 +577,7 @@ class GameService(AdminPort, PlayerActionPort):
             card=card,
         )))
 
-        game = self._state.load(game_id)
-        if len(spread.drawn) == len(game.players):
+        if len(spread.drawn) == len(spread.drawers):
             self._resolve_dealer_selection(game_id, spread)
 
         return card
@@ -620,11 +615,7 @@ class GameService(AdminPort, PlayerActionPort):
 
                 # With nobody to click Continue, an all-computer table moves
                 # directly to the fresh spread (RT-13).
-                self._reset_spread(g.id)
-                g.emit(DealerSelectionStarted(
-                    game_id=g.id,
-                    spread_size=self.spread_size(g.id),
-                ))
+                self._relay_spread(g, self._tied_players(g.id))
 
             self._load_save(game_id, _announce_tie)
             return
@@ -658,23 +649,40 @@ class GameService(AdminPort, PlayerActionPort):
         turn to decide which computer seats still have a move to make.
         """
         spread = self._spread(game_id)
-        game = self._state.load(game_id)
-        return set(game.players) - set(spread.drawn)
+        return set(spread.drawers) - set(spread.drawn)
 
-    def _reset_spread(self, game_id: str) -> None:
+    def _relay_spread(self, game: Game, drawers: set[str]) -> None:
+        """Lay out a fresh spread for ``drawers`` and announce it."""
+        self._reset_spread(game.id, drawers)
+        game.emit(DealerSelectionStarted(
+            game_id=game.id,
+            spread_size=self.spread_size(game.id),
+            drawers=sorted(drawers, key=game.player_order.index),
+        ))
+
+    def _tied_players(self, game_id: str) -> set[str]:
+        """Return the players who tied for high card on the spread being replaced."""
+        return set(self._highest_draws(self._spread(game_id).cards_drawn()))
+
+    def _reset_spread(self, game_id: str, drawers: set[str]) -> None:
         """Lay out a freshly shuffled face-down spread with nothing taken."""
         deck = Deck()
         deck.shuffle(self._rng)
-        self._spreads[game_id] = _DealerSpread(cards=list(deck))
+        self._spreads[game_id] = _DealerSpread(
+            cards=list(deck),
+            drawers=frozenset(drawers),
+        )
 
     @staticmethod
-    def _resolve_draw(draws: dict[str, Card]) -> str | None:
-        """Return the unique highest draw winner or ``None`` on a tie.
-
-        Rank alone decides it; suit never breaks a tie (FR-14).
-        """
+    def _highest_draws(draws: dict[str, Card]) -> list[str]:
+        """Return the players holding the highest rank; suit never counts (FR-14)."""
         max_value = max(c.rank.value for c in draws.values())
-        winners = [pid for pid, c in draws.items() if c.rank.value == max_value]
+        return [pid for pid, c in draws.items() if c.rank.value == max_value]
+
+    @classmethod
+    def _resolve_draw(cls, draws: dict[str, Card]) -> str | None:
+        """Return the unique highest draw winner or ``None`` on a tie."""
+        winners = cls._highest_draws(draws)
         return winners[0] if len(winners) == 1 else None
 
     def place_bid(self, game_id: str, player_id: str, amount: int | None) -> None:

@@ -158,6 +158,8 @@ export interface GameState {
    */
   spreadId: number;
   spreadSize: number;
+  /** The players drawing from this spread; only those who tied after a tie (FR-14). */
+  drawers: string[];
   draws: Draw[];
   dealerPlayerId: string | null;
 
@@ -226,6 +228,7 @@ export function initialState(): GameState {
     winningScore: 0,
     spreadId: 0,
     spreadSize: 0,
+    drawers: [],
     draws: [],
     dealerPlayerId: null,
     roundNumber: 0,
@@ -428,6 +431,7 @@ const HANDLERS: Partial<Record<FrameType, Handler>> = {
     ...state,
     spreadId: state.spreadId + 1,
     spreadSize: p["spread_size"] as number,
+    drawers: (p["drawers"] as string[] | undefined) ?? [],
     draws: [],
     dealerPlayerId: null,
   }),

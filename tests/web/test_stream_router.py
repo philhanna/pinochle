@@ -127,8 +127,10 @@ async def test_a_private_event_is_not_sent_to_the_wrong_seat(container):
             continue
         taken = container.admin.positions_taken(game_id)
         free = (i for i in range(container.admin.spread_size(game_id)) if i not in taken)
+        awaiting = container.admin.players_awaiting_draw(game_id)
         for player_id in ["p-north", "p-east", "p-south", "p-west"]:
-            container.actions.draw_for_deal(game_id, player_id, next(free))
+            if player_id in awaiting:
+                container.actions.draw_for_deal(game_id, player_id, next(free))
 
     seen_types = []
     try:
@@ -164,8 +166,10 @@ async def test_a_mid_game_join_is_rebuilt_from_the_replay_buffer(container):
             continue
         taken = container.admin.positions_taken(game_id)
         free = (i for i in range(container.admin.spread_size(game_id)) if i not in taken)
+        awaiting = container.admin.players_awaiting_draw(game_id)
         for player_id in ["p-north", "p-east", "p-south", "p-west"]:
-            container.actions.draw_for_deal(game_id, player_id, next(free))
+            if player_id in awaiting:
+                container.actions.draw_for_deal(game_id, player_id, next(free))
 
     response = await stream_router.player_stream(
         game_id, _request(), container=container, player_id="p-north",
@@ -205,8 +209,10 @@ async def test_admin_stream_never_receives_a_private_event(container):
             continue
         taken = container.admin.positions_taken(game_id)
         free = (i for i in range(container.admin.spread_size(game_id)) if i not in taken)
+        awaiting = container.admin.players_awaiting_draw(game_id)
         for player_id in ["p-north", "p-east", "p-south", "p-west"]:
-            container.actions.draw_for_deal(game_id, player_id, next(free))
+            if player_id in awaiting:
+                container.actions.draw_for_deal(game_id, player_id, next(free))
 
     seen_types = []
     try:
@@ -234,8 +240,10 @@ async def _play_to_the_deal(container, game_id: str) -> None:
             continue
         taken = container.admin.positions_taken(game_id)
         free = (i for i in range(container.admin.spread_size(game_id)) if i not in taken)
+        awaiting = container.admin.players_awaiting_draw(game_id)
         for player_id in ["p-north", "p-east", "p-south", "p-west"]:
-            container.actions.draw_for_deal(game_id, player_id, next(free))
+            if player_id in awaiting:
+                container.actions.draw_for_deal(game_id, player_id, next(free))
 
 
 async def test_a_dropped_seat_resumes_from_where_it_left_off(container):

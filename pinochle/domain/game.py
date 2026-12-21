@@ -55,10 +55,13 @@ class DealerSelectionStarted:
     Attributes:
         game_id: The game in which the spread was laid out.
         spread_size: How many addressable positions the spread offers (FR-11a).
+        drawers: The players who draw from it: all four at first, and only
+            those who tied after a tie (FR-14).
     """
 
     game_id: str
     spread_size: int
+    drawers: list[str]
 
 
 @dataclass
@@ -85,8 +88,8 @@ class DrawMade:
 class DrawTied:
     """Emitted when two or more players draw the highest rank.
 
-    The whole selection is repeated with a fresh spread and all four players
-    drawing again (FR-14), so this event is always followed by another
+    The selection is repeated with a fresh spread, drawn from by only the
+    players who tied (FR-14), so this event is always followed by another
     ``DealerSelectionStarted``.
 
     Attributes:

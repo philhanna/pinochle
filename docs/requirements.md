@@ -194,9 +194,9 @@ Two kinds of waiting stop the game:
   so the table can read who deals, and the first round shall be dealt when a
   seated player releases the hold.
 - **FR-14** If two or more players tie for the highest rank, the entire
-  selection shall be repeated — deck reshuffled, a fresh spread laid out, all
-  four players drawing again, including those who did not tie — until a single
-  player holds the highest card. Suit shall never break a tie. At a table with
+  selection shall be repeated — deck reshuffled, a fresh spread laid out, only
+  the players who tied drawing again — until a single player holds the highest
+  card. Suit shall never break a tie. At a table with
   a human seat, the tied cards shall stay face up and be held (RT-13) until a
   seated player releases the hold, and only then shall the fresh spread be laid
   out.

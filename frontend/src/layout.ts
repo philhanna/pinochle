@@ -186,6 +186,7 @@ export function mustDraw(state: GameState): boolean {
   return (
     state.me !== null
     && state.phase === "DEALER_SELECTION"
+    && (state.drawers.length === 0 || state.drawers.includes(state.me.playerId))
     && !state.draws.some((draw) => draw.playerId === state.me?.playerId)
   );
 }

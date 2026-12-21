@@ -267,8 +267,8 @@ def test_a_draw_for_an_unknown_game_is_reported_as_an_unknown_game():
         service.draw_for_deal("no-such-game", "N", 0)
 
 
-def test_tie_lays_out_a_fresh_spread_for_all_four():
-    """A tie on rank restarts the whole draw, not just for those tied."""
+def test_tie_lays_out_a_fresh_spread_for_the_tied_players_only():
+    """A tie on rank restarts the draw among just the players who tied."""
     service, state = make_service()
     game_id = setup_game(service)
     cards = service._spreads[game_id].cards
@@ -286,6 +286,9 @@ def test_tie_lays_out_a_fresh_spread_for_all_four():
     assert hold.reason is HoldReason.DRAW_TIED
     service.acknowledge(game_id, "N", hold.id)
     assert service.positions_taken(game_id) == set()
+    assert service.players_awaiting_draw(game_id) == {"N", "E"}
+    with pytest.raises(IllegalActionError):
+        service.draw_for_deal(game_id, "S", 0)
 
 
 # ---------------------------------------------------------------------------

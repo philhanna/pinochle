@@ -42,8 +42,10 @@ def deal_a_round(service: GameService, state: InMemoryGameState, game_id: str):
             continue
         taken = service.positions_taken(game_id)
         free = (i for i in range(service.spread_size(game_id)) if i not in taken)
+        awaiting = service.players_awaiting_draw(game_id)
         for player_id in ["N", "E", "S", "W"]:
-            service.draw_for_deal(game_id, player_id, next(free))
+            if player_id in awaiting:
+                service.draw_for_deal(game_id, player_id, next(free))
     return state.load(game_id)
 
 
