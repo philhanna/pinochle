@@ -5,7 +5,11 @@ The format is based on [Keep a Changelog].
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-21
+
 ### Fixed
+- When the draw for the first dealer is tied, only the players who tied
+  draw again, not all four (issue #6)
 - A team that goes set now loses only the contract, not the contract plus
   its meld, since the meld was never added to its score (issue #5)
 
@@ -594,7 +598,8 @@ Start of Go version
 
 [Semantic Versioning]: http://semver.org
 [Keep a Changelog]: http://keepachangelog.com
-[Unreleased]: https://github.com/philhanna/pinochle/compare/1.7.1..HEAD
+[Unreleased]: https://github.com/philhanna/pinochle/compare/1.7.2..HEAD
+[1.7.2]: https://github.com/philhanna/pinochle/compare/1.7.1..1.7.2
 [1.7.1]: https://github.com/philhanna/pinochle/compare/1.7.0..1.7.1
 [1.7.0]: https://github.com/philhanna/pinochle/compare/4a13773..1.7.0
 [1.6.2]: https://github.com/philhanna/pinochle/compare/f0ff0e0..4a13773
