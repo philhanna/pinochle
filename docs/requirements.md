@@ -48,7 +48,7 @@ statistics, chat, durable storage, and mobile-native clients.
 | **Seat** | One of the four table positions: North, East, South, West. |
 | **Partnership / Team** | Two players seated opposite each other: North+South (`NS`), East+West (`EW`). |
 | **Dix** | The nine of the trump suit, worth meld points. |
-| **Hold** | A pause the game occupies until any seated player releases it (RT-13). |
+| **Hold** | A pause the game occupies until a seated player who is allowed to continue releases it (RT-13). |
 | **Notice** | The one-line announcement of what has just concluded (UI-19). |
 
 ### 1.4 Requirement conventions
@@ -93,7 +93,12 @@ statistics, chat, durable storage, and mobile-native clients.
   identifier.
 - **FR-7** The administrator shall specify all four players in one request: for
   each, the display name, the seat, and whether the player is human or
-  computer; and a display name for each of the two partnerships.
+  computer, and, for a human seat, whether that player may continue the game
+  (FR-7b); and a display name for each of the two partnerships.
+- **FR-7b** The console's setup form shall have a *Can continue* checkbox for
+  each seat, checked by default, saying whether that player may release a hold
+  (RT-13, UI-19a). A game with any human seat shall not be created unless at
+  least one human seat is allowed to continue.
 - **FR-7a** The console's setup form shall be pre-filled with a configured
   table — team names, and each seat's name and kind — read from the server's
   configuration (NFR-10). The values are only a starting point: the game is
@@ -343,9 +348,10 @@ Two kinds of waiting stop the game:
   player shall not declare or claim their own meld.
 - **FR-50a** Once the meld is exposed, the game shall wait, with no timer,
   before the first trick is led. At a table with a human seat this wait is a
-  hold (RT-13): any seated player may release it, and releasing it begins play
-  with the auction winner leading. The auction winner's own Play control
-  releases that same hold. A direct request to begin play while the hold
+  hold (RT-13): any seated player allowed to continue may release it, and
+  releasing it begins play with the auction winner leading. The auction
+  winner's own Play control releases that same hold, and the auction winner
+  may use it, and Toss in, whether or not allowed to continue. A direct request to begin play while the hold
   stands shall be refused. At an all-computer table there is no hold, and the
   auction winner begins play.
 - **FR-50b** While the meld is on the table the auction winner, and only the
@@ -578,8 +584,10 @@ Two kinds of waiting stop the game:
   moment is named by UI-14a and belongs on the scoreboard.
 - **UI-19a** A notice shown while the game is held for a player (RT-13) shall
   present the control that releases the hold — a Continue button — within the
-  notice itself. Any seated player may use it. A notice shown during a timed
-  pause shall offer no such control.
+  notice itself. Any seated player allowed to continue (FR-7b) may use it; a
+  seat not allowed shall not be shown the control at all, and the server shall
+  refuse a release from it. A notice shown during a timed pause shall offer no
+  such control.
   The notice area is not the turn indicator of UI-7, nor the report of a
   refused action (NFR-4), which is shown briefly and only to the seat that
   attempted it, nor the stream-status indicator of RT-5b.
@@ -691,19 +699,21 @@ Two kinds of waiting stop the game:
   | Meld exposed | once the meld is on the table (FR-50a) | begins play |
   | Round scored | after each round's summary (FR-66) | deals the next round, or announces the result (FR-71) |
 
-  A hold shall be released by any one seated player. It shall not require all
-  four, and it shall not require the administrator.
+  A hold shall be released by any one seated player who is allowed to continue
+  (FR-7b), the auction winner's Play on the exposed meld excepted. It shall not
+  require all four, and it shall not require the administrator.
   Releasing a hold shall be idempotent and shall name the hold it releases. A
   release naming a hold that has already ended shall succeed and change
   nothing, rather than being reported to the player as a failure.
   A hold shall wait indefinitely; it shall not also be given an interval after
   which it ends by itself. Computer seats never release a hold and take no
   action while one stands.
-  A hold shall be taken only at a table that has at least one human seat.
+  A hold shall be taken only at a table that has at least one human seat
+  allowed to continue.
   Where every seat is a computer there is nobody to read what the hold is
   showing and nobody who could ever end it, so such a table shall proceed as
-  though the hold had been released at once. The test is the seat's kind, not
-  whether its player is presently connected.
+  though the hold had been released at once. The test is the seat's kind and
+  permission, not whether its player is presently connected.
   The trick clear and the computer delay are *timed pauses*, not holds: they
   carry no identifier, end by themselves, and cannot be released.
 
