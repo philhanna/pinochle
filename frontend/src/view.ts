@@ -5,7 +5,8 @@
 // otherwise have to read off a screenshot.
 
 import { suitGlyph } from "./layout.js";
-import type { GameState, SeatInfo } from "./state.js";
+import { suitLetterOf } from "./cards.js";
+import type { GameState, MeldUnit, SeatInfo } from "./state.js";
 
 /** One line of the persistent scoreboard (UI-14, UI-14a). */
 export interface ScoreLine {
@@ -119,6 +120,19 @@ export interface MeldLine {
   total: number;
 }
 
+/** A combination as the scoreboard words it; a marriage names its suit. */
+function unitText(unit: MeldUnit): string {
+  const first = unit.cards?.[0];
+  const glyph = /Marriage/.test(unit.name) && first !== undefined
+    ? SUIT_GLYPHS[suitLetterOf(first)]
+    : undefined;
+  return glyph === undefined
+    ? `${unit.name} ${unit.points}`
+    : `${unit.name} ${glyph} ${unit.points}`;
+}
+
+const SUIT_GLYPHS: Record<string, string> = { S: "♠", H: "♥", D: "♦", C: "♣" };
+
 /** Each seat's meld, in seat order (UI-13). */
 export function meldLines(state: GameState): MeldLine[] {
   return state.seats
@@ -128,7 +142,7 @@ export function meldLines(state: GameState): MeldLine[] {
       return {
         playerId: seat.playerId,
         name: seat.name,
-        units: (meld?.units ?? []).map((unit) => `${unit.name} ${unit.points}`),
+        units: (meld?.units ?? []).map(unitText),
         total: meld?.total ?? 0,
       };
     });

@@ -273,3 +273,15 @@ test("the meld is exposed until the first trick is gathered (UI-13, UI-14a)", ()
   assert.equal(meldIsExposed(gathered), false);
   assert.equal(meldLines(gathered)[0].total, 20, "but the total stays");
 });
+
+test("meld lines show the suit of each marriage", () => {
+  const state = applyEvent(seated(), frame("meld_exposed", {
+    player_id: "p-south",
+    units: [
+      { name: "Royal Marriage", points: 40, cards: ["KH", "QH"] },
+      { name: "Marriage", points: 20, cards: ["KC", "QC"] },
+    ],
+    total: 60,
+  }));
+  assert.deepEqual(meldLines(state)[0].units, ["Royal Marriage ♥ 40", "Marriage ♣ 20"]);
+});
