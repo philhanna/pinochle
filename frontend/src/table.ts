@@ -513,7 +513,7 @@ function summaryPanel(state: GameState): HTMLElement {
   const table = document.createElement("table");
   table.innerHTML =
     "<thead><tr><th>Team</th><th>Previous</th><th>Meld</th><th>Cards</th>"
-    + "<th>Last trick</th><th>Round</th><th>Applied</th><th>New score</th></tr></thead>";
+    + "<th>Last trick</th><th>New score</th></tr></thead>";
   const body = document.createElement("tbody");
   for (const row of summaryRows(state)) {
     const tr = document.createElement("tr");
@@ -522,7 +522,7 @@ function summaryPanel(state: GameState): HTMLElement {
     }
     for (const value of [
       row.name, row.previousScore, row.meld, row.cardPoints, row.lastTrickBonus,
-      row.roundTotal, row.pointsApplied, row.cumulativeScore,
+      row.cumulativeScore,
     ]) {
       const td = document.createElement("td");
       td.textContent = String(value);
