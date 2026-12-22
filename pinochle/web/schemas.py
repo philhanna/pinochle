@@ -15,6 +15,7 @@ class SeatRequest(BaseModel):
     seat: str
     name: str
     type: str
+    can_continue: bool = True
 
 
 class CreateGameRequest(BaseModel):
@@ -52,6 +53,7 @@ class SeatResponse(BaseModel):
     type: str
     player_id: str
     join_url: str | None = None
+    can_continue: bool = True
 
 
 class CreateGameResponse(BaseModel):

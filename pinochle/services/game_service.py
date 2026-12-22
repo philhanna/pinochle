@@ -309,9 +309,14 @@ class GameService(AdminPort, PlayerActionPort):
         condition is the seat's type, not whether its player is connected —
         a human seat that has gone quiet is RT-12's case, where play blocks
         until they return, and that is the behaviour wanted here too.
+
+        A human seat the administrator has not allowed to continue does not
+        count: it is shown no Continue control, so a table where every human
+        is so barred would stop on its first hold just the same.
         """
         return any(
-            player.type == PlayerType.HUMAN for player in game.players.values())
+            player.type == PlayerType.HUMAN and player.can_continue
+            for player in game.players.values())
 
     def _finish_or_deal(self, game: Game) -> None:
         """Announce the winner, or deal the next round (FR-70, FR-71).
@@ -345,6 +350,18 @@ class GameService(AdminPort, PlayerActionPort):
             """Release the named hold, then do what it was standing in front of."""
             if player_id not in g.players:
                 raise IllegalActionError(f"Unknown player: {player_id}")
+            hold = g.current_hold
+            # The auction winner's Play button releases the exposed meld, so
+            # that seat may do it whether or not it may continue otherwise.
+            is_play = (
+                hold is not None
+                and hold.id == hold_id
+                and hold.reason is HoldReason.MELD_EXPOSED
+                and g.current_round.bid_winner == player_id
+            )
+            if not g.players[player_id].can_continue and not is_play:
+                raise IllegalActionError(
+                    "This seat is not allowed to continue the game.")
             released = g.end_hold(hold_id)
             if released is None:
                 # Already gone: another seat released it first, or this one

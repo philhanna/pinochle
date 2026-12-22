@@ -160,6 +160,11 @@ export function isPaused(state: GameState): boolean {
   return state.hold !== null;
 }
 
+/** Whether the administrator let this seat release a hold (UI-19a). */
+export function mayContinue(state: GameState): boolean {
+  return state.me?.canContinue !== false;
+}
+
 /**
  * The hold that stands between this seat and the opening lead, if any.
  *
@@ -172,7 +177,11 @@ export function isPaused(state: GameState): boolean {
  */
 export function holdBeforePlay(state: GameState): number | null {
   const hold = state.hold;
-  return hold !== null && hold.ackable && hold.id !== null ? hold.id : null;
+  // Deliberately not gated on mayContinue: the auction winner may always play.
+  if (hold === null || !hold.ackable || hold.id === null) {
+    return null;
+  }
+  return hold.id;
 }
 
 /**

@@ -378,3 +378,22 @@ async def test_defaults_report_the_built_in_table_when_nothing_is_configured(
     body = response.json()
     assert body["teams"] == {"ns": DEFAULT_TEAM_NS, "ew": DEFAULT_TEAM_EW}
     assert {s["seat"]: (s["name"], s["type"]) for s in body["seats"]} == DEFAULT_SEATS
+
+
+async def test_a_table_of_humans_none_allowed_to_continue_is_refused(client):
+    """A hold would wait forever if nobody could release it."""
+    body = {
+        **FOUR_HUMAN_SEATS,
+        "seats": [{**s, "can_continue": False} for s in FOUR_HUMAN_SEATS["seats"]],
+    }
+    response = await client.post("/api/admin/games", json=body, headers=admin_headers())
+    assert response.status_code >= 400
+    assert "Continue" in response.json()["error"]["message"]
+
+
+async def test_one_player_allowed_to_continue_is_enough(client):
+    seats = [{**s, "can_continue": s["seat"] == "SOUTH"} for s in FOUR_HUMAN_SEATS["seats"]]
+    response = await client.post(
+        "/api/admin/games", json={**FOUR_HUMAN_SEATS, "seats": seats}, headers=admin_headers())
+    assert response.status_code == 201
+    assert [s["can_continue"] for s in response.json()["seats"]] == [False, False, True, False]

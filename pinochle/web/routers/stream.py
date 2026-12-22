@@ -71,7 +71,11 @@ async def player_stream(
             payload={
                 "seat": player.position.name,
                 "player_id": player_id,
-                "you": {"name": player.name, "type": player.type.name.lower()},
+                "you": {
+                    "name": player.name,
+                    "type": player.type.name.lower(),
+                    "can_continue": player.can_continue,
+                },
                 # Partial only if the replay could not reach back far enough:
                 # a tab opened mid-game is no longer necessarily behind, since
                 # the buffer often holds the whole round it walked in on.

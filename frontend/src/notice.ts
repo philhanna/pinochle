@@ -10,7 +10,7 @@
 // Pure, like view.ts and layout.ts: this is the text a reviewer would
 // otherwise have to read off a screenshot.
 
-import { suitGlyph } from "./layout.js";
+import { mayContinue, suitGlyph } from "./layout.js";
 import { gameOverText, nameOf, summaryHeadline } from "./view.js";
 import type { GameState, Hold } from "./state.js";
 
@@ -32,8 +32,8 @@ export interface Notice {
    * The hold a control here should release, or null if there is nothing to
    * click (UI-19a).
    *
-   * Any seated player may use it (RT-13), so this is the same for all four
-   * clients; none of them needs to ask whether the button is theirs.
+   * Any seat the administrator allowed may use it (RT-13), and null for one
+   * it did not, so that seat is never shown the control.
    */
   release: number | null;
 }
@@ -55,7 +55,7 @@ export function notice(state: GameState): Notice | null {
  * the control regardless of whether this client knows what it is waiting for.
  */
 function held(state: GameState, hold: Hold): Notice {
-  const release = hold.ackable ? hold.id : null;
+  const release = hold.ackable && mayContinue(state) ? hold.id : null;
   const say = (text: string, mark: string | number | null): Notice => ({
     text,
     kind: "hold",

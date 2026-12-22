@@ -17,6 +17,7 @@ export interface SeatResult {
   type: string;
   player_id: string;
   join_url: string | null;
+  can_continue: boolean;
 }
 
 /** The result of creating a game. */
@@ -43,7 +44,7 @@ export interface SeatStatus {
 /** What the administrator asks for when creating a game. */
 export interface GameSetup {
   teams: { ns: string; ew: string };
-  seats: { seat: string; name: string; type: string }[];
+  seats: { seat: string; name: string; type: string; can_continue: boolean }[];
 }
 
 /** What the console's setup form starts out holding, from the server's config. */

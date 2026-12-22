@@ -46,7 +46,7 @@
       <legend>Seats</legend>
       <table class="setup-seats">
         <thead>
-          <tr><th>Seat</th><th>Name</th><th>Played by</th></tr>
+          <tr><th>Seat</th><th>Name</th><th>Played by</th><th>Can continue</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -58,6 +58,7 @@
                 <option value="human">human</option>
               </select>
             </td>
+            <td><input type="checkbox" name="cont-NORTH" checked></td>
           </tr>
           <tr>
             <th scope="row">East</th>
@@ -68,6 +69,7 @@
                 <option value="human">human</option>
               </select>
             </td>
+            <td><input type="checkbox" name="cont-EAST" checked></td>
           </tr>
           <tr>
             <th scope="row">South</th>
@@ -78,6 +80,7 @@
                 <option value="human" selected>human</option>
               </select>
             </td>
+            <td><input type="checkbox" name="cont-SOUTH" checked></td>
           </tr>
           <tr>
             <th scope="row">West</th>
@@ -88,6 +91,7 @@
                 <option value="human">human</option>
               </select>
             </td>
+            <td><input type="checkbox" name="cont-WEST" checked></td>
           </tr>
         </tbody>
       </table>

@@ -64,6 +64,11 @@ async def create_game(
     Returns a join link for each human seat (FR-10); it is shown exactly
     once, since there is no way to retrieve a minted token afterwards.
     """
+    humans = [s for s in body.seats if s.type.lower() == "human"]
+    if humans and not any(s.can_continue for s in humans):
+        raise SetupError(
+            "At least one human player must be allowed to click Continue.")
+
     game_id = container.admin.create_game()
     container.admin.assign_teams(
         game_id, Team(NS_TEAM_ID, body.teams.ns), Team(EW_TEAM_ID, body.teams.ew),
@@ -75,7 +80,7 @@ async def create_game(
         player_type = PlayerType[seat.type.upper()]
         player_id = f"p-{seat.seat.lower()}"
         container.admin.add_player(
-            game_id, Player(player_id, seat.name, player_type, position),
+            game_id, Player(player_id, seat.name, player_type, position, seat.can_continue),
         )
 
         join_url = None
@@ -86,6 +91,7 @@ async def create_game(
         seats.append(SeatResponse(
             seat=seat.seat, name=seat.name, type=seat.type,
             player_id=player_id, join_url=join_url,
+            can_continue=seat.can_continue,
         ))
 
     return CreateGameResponse(game_id=game_id, seats=seats)
@@ -104,6 +110,7 @@ async def get_game_status(game_id: str, container: Container = Depends(get_conta
                 "player_id": player.id,
                 "name": player.name,
                 "type": player.type.name.lower(),
+                "can_continue": player.can_continue,
                 "joined": player.type == PlayerType.COMPUTER or player.id in connected,
             }
             for player in sorted(game.players.values(), key=lambda p: p.position.value)

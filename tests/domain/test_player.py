@@ -23,4 +23,4 @@ def test_partnership_is_not_a_stored_field():
     """There is no team field to set, so an inconsistent pairing cannot exist."""
     fields = {f.name for f in dataclasses.fields(Player)}
     assert "team_id" not in fields
-    assert fields == {"id", "name", "type", "position"}
+    assert fields == {"id", "name", "type", "position", "can_continue"}

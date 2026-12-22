@@ -47,6 +47,10 @@ class Player:
         type: Whether the player is controlled by a human or the computer AI.
         position: The table seat occupied by this player, which determines
             turn order and partnership pairing.
+        can_continue: Whether this player may release a hold that waits on a
+            player (RT-13, UI-19a).  The administrator sets it per seat when
+            the game is created; it has no effect on a computer seat, which
+            never releases a hold.
 
     The partnership is not stored: it follows from ``position``, so a player
     seated North on the East/West team cannot be represented at all.
@@ -56,6 +60,7 @@ class Player:
     name: str
     type: PlayerType
     position: Position
+    can_continue: bool = True
 
     @property
     def team_id(self) -> str:

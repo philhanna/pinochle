@@ -34,6 +34,11 @@ export interface SeatInfo {
   type: "human" | "computer";
   seat: SeatName;
   teamId: TeamId;
+  /**
+   * Whether this seat may release a hold (UI-19a), as the administrator set
+   * it. Only the client's own seat carries it; absent means allowed.
+   */
+  canContinue?: boolean;
 }
 
 /** A partnership and its running score. */
@@ -379,6 +384,7 @@ const HANDLERS: Partial<Record<FrameType, Handler>> = {
       name: (p["you"] as { name: string }).name,
       type: (p["you"] as { type: "human" | "computer" }).type,
       teamId: teamOf(p["seat"] as SeatName),
+      canContinue: (p["you"] as { can_continue?: boolean }).can_continue !== false,
     },
     partial: partialAfter(state, p),
   }),

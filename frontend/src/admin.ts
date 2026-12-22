@@ -109,6 +109,11 @@ async function create(state: Console_, form: HTMLFormElement): Promise<void> {
   rememberAdminToken(state.token());
   const data = new FormData(form);
 
+  const humans = SEATS.filter((seat) => data.get(`type-${seat}`) === "human");
+  if (humans.length > 0 && !humans.some((seat) => data.has(`cont-${seat}`))) {
+    return report(new Error("At least one human player must be allowed to click Continue."));
+  }
+
   try {
     state.game = await createGame(state.token(), {
       teams: {
@@ -119,6 +124,7 @@ async function create(state: Console_, form: HTMLFormElement): Promise<void> {
         seat,
         name: String(data.get(`name-${seat}`) || seat),
         type: String(data.get(`type-${seat}`) || "computer"),
+        can_continue: data.has(`cont-${seat}`),
       })),
     });
   } catch (error) {
