@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog].
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-21
+
+### Added
+- A "Can continue" checkbox per seat on the admin console chooses which
+  players may click Continue; other seats are not shown the button, and
+  the server refuses their release. At least one human seat must be
+  allowed. The auction winner can always use Play and Toss in on the meld
+  panel
+
 ## [1.7.3] - 2026-12-21
 
 ### Changed
@@ -604,6 +613,7 @@ Start of Go version
 [Semantic Versioning]: http://semver.org
 [Keep a Changelog]: http://keepachangelog.com
 [Unreleased]: https://github.com/philhanna/pinochle/compare/1.7.3..HEAD
+[1.8.0]: https://github.com/philhanna/pinochle/compare/1.7.3...1.8.0
 [1.7.3]: https://github.com/philhanna/pinochle/compare/1.7.2..1.7.3
 [1.7.2]: https://github.com/philhanna/pinochle/compare/1.7.1..1.7.2
 [1.7.1]: https://github.com/philhanna/pinochle/compare/1.7.0..1.7.1
