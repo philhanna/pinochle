@@ -612,8 +612,8 @@ Start of Go version
 
 [Semantic Versioning]: http://semver.org
 [Keep a Changelog]: http://keepachangelog.com
-[Unreleased]: https://github.com/philhanna/pinochle/compare/1.7.3..HEAD
-[1.8.0]: https://github.com/philhanna/pinochle/compare/1.7.3...1.8.0
+[Unreleased]: https://github.com/philhanna/pinochle/compare/1.8.0..HEAD
+[1.8.0]: https://github.com/philhanna/pinochle/compare/1.7.3..1.8.0
 [1.7.3]: https://github.com/philhanna/pinochle/compare/1.7.2..1.7.3
 [1.7.2]: https://github.com/philhanna/pinochle/compare/1.7.1..1.7.2
 [1.7.1]: https://github.com/philhanna/pinochle/compare/1.7.0..1.7.1
