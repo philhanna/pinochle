@@ -2,7 +2,7 @@
 import asyncio
 from typing import AsyncIterator
 
-from pinochle.adapters.sse_notification import STREAM_CLOSED
+from pinochle.ports.stream_closed import STREAM_CLOSED
 from pinochle.domain.game import Game
 from pinochle.web.event_encoder import encode_event
 from pinochle.web.turn_header import build_turn_header

@@ -15,7 +15,7 @@ from pinochle.domain.errors import (
 )
 from pinochle.domain.hold import HoldReason
 from pinochle.domain.game import GamePhase
-from pinochle.services.round import Round, RoundPhase
+from pinochle.domain.round import Round, RoundPhase
 from pinochle.domain.player import Player, PlayerType, Position
 from pinochle.domain.team import Team
 from pinochle.services.game_service import TRICK_CLEAR_SECONDS, GameService

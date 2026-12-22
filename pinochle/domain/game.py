@@ -3,7 +3,6 @@ from __future__ import annotations
 # pinochle.domain.game
 from dataclasses import dataclass, replace
 from enum import Enum, auto
-from typing import TYPE_CHECKING
 
 from pinochle.domain.cards.card import Card
 from pinochle.domain.cards.suit import Suit
@@ -11,13 +10,10 @@ from pinochle.domain.errors import IllegalActionError, SetupError, WrongPhaseErr
 from pinochle.domain.hold import Hold, HoldReason
 from pinochle.domain.meld import MeldUnit
 from pinochle.domain.player import Player, PlayerType
+from pinochle.domain.round import Round
 from pinochle.domain.team import Team
 from pinochle.domain.team_round_score import TeamRoundScore
 from pinochle.domain.trick import TrickPlay
-
-if TYPE_CHECKING:
-    from pinochle.services.round import Round
-
 
 # ---------------------------------------------------------------------------
 # Domain Events
@@ -602,7 +598,7 @@ class Game:
             raise IllegalActionError(f"Unknown player: {dealer_id}")
         self._dealer_id = dealer_id
 
-    def begin_round(self, round_state: "Round") -> None:
+    def begin_round(self, round_state: Round) -> None:
         """Attach the active round state, count the round, and enter round play."""
         self._current_round = round_state
         self._round_number += 1
@@ -764,7 +760,7 @@ class Game:
         return self._round_number
 
     @property
-    def current_round(self) -> "Round" | None:
+    def current_round(self) -> Round | None:
         """Return the current round state, if the game is in a round."""
         return self._current_round
 

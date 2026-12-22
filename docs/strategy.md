@@ -126,7 +126,7 @@ Self-play and search need a fast, headless implementation of one round:
 deal, bid, confirm, name trump, pass, meld, twelve tricks and score.
 
 The authoritative rules already exist without any web or timing dependency.
-`Round` (`pinochle/services/round.py`) drives the phase machine, and
+`Round` (`pinochle/domain/round.py`) drives the phase machine, and
 `pinochle/domain/` supplies `detect_meld`, `Trick` and scoring. They are
 unsuitable as the *search* engine for two reasons. Search clones a state
 thousands of times per decision, and `copy.deepcopy` of a `Round` is slow.

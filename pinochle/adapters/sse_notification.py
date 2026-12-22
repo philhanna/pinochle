@@ -4,11 +4,7 @@ from collections import deque
 
 from pinochle.domain.game import GameEvent
 from pinochle.ports.notification_port import NotificationPort
-
-# Put on a queue in place of an event to end that stream from this side
-# (RT-12a).  A queue otherwise only ever carries ``(seq, event)`` pairs, so a
-# reader tells the two apart by identity and needs no wrapper type.
-STREAM_CLOSED = object()
+from pinochle.ports.stream_closed import STREAM_CLOSED
 
 
 class SseNotification(NotificationPort):

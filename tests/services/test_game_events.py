@@ -35,7 +35,7 @@ from pinochle.domain.scoring import WINNING_SCORE
 from pinochle.domain.team import Team
 from pinochle.ports.notification_port import NotificationPort
 from pinochle.services.game_service import GameService
-from pinochle.services.round import RoundPhase
+from pinochle.domain.round import RoundPhase
 
 PLAYERS = [
     Player("N", "North", PlayerType.HUMAN, Position.NORTH),

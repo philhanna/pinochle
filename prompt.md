@@ -354,7 +354,7 @@ properties.
 | `SeatTokenPort` | `mint(game_id, player_id) -> token`, `resolve(game_id, token) -> player_id\|None`, `revoke_seat`, `revoke_game` |
 | `CardImagePort` | `get_image_path(card, fmt="svg")`, `get_back_path(fmt="svg", name=None)` |
 
-### 5.2 `Round` (`services/round.py`)
+### 5.2 `Round` (`domain/round.py`)
 
 The per-round state machine with phases `DEALING, BIDDING, CONFIRMING, TRUMP,
 PASSING, MELDING, PLAYING, SCORING, ABANDONED`. Methods: `deal(rng)`,

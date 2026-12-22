@@ -10,7 +10,7 @@ from pinochle.domain.team import EW_TEAM_ID, NS_TEAM_ID, Team
 from pinochle.ports.notification_port import NotificationPort
 from pinochle.services.computer_driver import ComputerDriver
 from pinochle.services.game_service import GameService
-from pinochle.services.round import RoundPhase
+from pinochle.domain.round import RoundPhase
 from pinochle.strategies.computer_player_strategy import ComputerPlayerStrategy
 
 ALL_COMPUTER_PLAYERS = [

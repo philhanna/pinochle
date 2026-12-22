@@ -52,7 +52,6 @@ It covers:
 ║                                                                          ║
 ║   GameService     implements AdminPort + PlayerActionPort                ║
 ║   ComputerDriver  decorates PlayerActionPort; observes NotificationPort  ║
-║   Round           the per-round state machine                            ║
 ║   SeatView        what one seat may see (FR-74)                          ║
 ║   ComputerPlayerStrategy                                                 ║
 ║                                                                          ║
@@ -87,6 +86,7 @@ It covers:
 ║   BiddingRound · BidEntry · MeldUnit · detect_meld · scoring functions   ║
 ║   Hold · HoldReason · PinochleError hierarchy                            ║
 ║   Game (aggregate root, GamePhase, and every domain event)               ║
+║   Round · RoundPhase (the per-round state machine)                       ║
 ╚══════════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -137,7 +137,7 @@ $PROJECT_ROOT/
 ├── pinochle/                     # SERVER — the Python package
 │   ├── domain/                   # pure game logic (cards/ subpackage for Card, Rank, Suit, Deck)
 │   ├── ports/                    # ABCs, one per module
-│   ├── services/                 # application layer: GameService, Round, ComputerDriver, SeatView
+│   ├── services/                 # application layer: GameService, ComputerDriver, SeatView
 │   ├── strategies/               # ComputerPlayerStrategy
 │   ├── adapters/                 # driven adapters
 │   ├── web/                      # FastAPI driving adapter
@@ -222,7 +222,7 @@ Token generation sits behind a port for the same reason shuffling takes an
 
 ### 4.3 Application layer
 
-**`Round`** (`pinochle/services/round.py`) is the per-round state machine:
+**`Round`** (`pinochle/domain/round.py`) is the per-round state machine:
 
 ```
 DEALING → BIDDING → [CONFIRMING] → TRUMP → PASSING → MELDING → PLAYING → SCORING

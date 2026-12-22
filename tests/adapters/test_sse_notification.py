@@ -1,5 +1,6 @@
 # tests.adapters.test_sse_notification
-from pinochle.adapters.sse_notification import STREAM_CLOSED, SseNotification
+from pinochle.adapters.sse_notification import SseNotification
+from pinochle.ports.stream_closed import STREAM_CLOSED
 from pinochle.domain.game import BidPlaced, DealerSelected
 from tests.ports.test_notification_port import run_contract
 

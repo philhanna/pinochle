@@ -6,7 +6,7 @@ from pinochle.domain.cards.rank import Rank
 from pinochle.domain.cards.suit import Suit
 from pinochle.domain.errors import IllegalActionError, NotYourTurnError, WrongPhaseError
 from pinochle.domain.meld import detect_meld
-from pinochle.services.round import Round, RoundPhase
+from pinochle.domain.round import Round, RoundPhase
 
 PLAYER_ORDER = ["N", "E", "S", "W"]
 

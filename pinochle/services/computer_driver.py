@@ -6,7 +6,7 @@ from pinochle.ports.notification_port import NotificationPort
 from pinochle.ports.player_action_port import PlayerActionPort
 from pinochle.ports.scheduler_port import SchedulerPort
 from pinochle.services.game_service import GameService
-from pinochle.services.round import Round, RoundPhase
+from pinochle.domain.round import Round, RoundPhase
 from pinochle.services.seat_view import SeatView
 from pinochle.strategies.computer_player_strategy import ComputerPlayerStrategy
 

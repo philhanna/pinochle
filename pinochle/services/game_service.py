@@ -51,7 +51,7 @@ from pinochle.ports.game_state_port import GameStatePort
 from pinochle.ports.notification_port import NotificationPort
 from pinochle.ports.player_action_port import PlayerActionPort
 from pinochle.ports.scheduler_port import SchedulerPort
-from pinochle.services.round import Round, RoundPhase
+from pinochle.domain.round import Round, RoundPhase
 
 # How long a completed trick stays on the table before it is swept to the
 # winner.  Server-owned, per RT-8, so all four clients see the same thing.

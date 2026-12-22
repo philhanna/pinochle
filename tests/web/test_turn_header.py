@@ -7,7 +7,7 @@ from pinochle.domain.cards.suit import Suit
 from pinochle.domain.player import Player, PlayerType, Position
 from pinochle.domain.team import Team
 from pinochle.services.game_service import GameService
-from pinochle.services.round import RoundPhase
+from pinochle.domain.round import RoundPhase
 from pinochle.web.turn_header import build_turn_header
 
 TEAMS = [Team("NS", "North-South"), Team("EW", "East-West")]

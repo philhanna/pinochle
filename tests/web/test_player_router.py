@@ -1,6 +1,6 @@
 # tests.web.test_player_router
 from pinochle.domain.cards.suit import Suit
-from pinochle.services.round import RoundPhase
+from pinochle.domain.round import RoundPhase
 from pinochle.web.card_codec import encode_card
 from tests.web.conftest import seat_players
 
