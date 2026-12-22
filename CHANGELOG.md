@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog].
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-21
+
+### Changed
+- Fixed hexagonal dependency-rule violations: `Round` and `RoundPhase`
+  moved from `services/` to `domain/`, and `STREAM_CLOSED` moved to
+  `ports/stream_closed.py`
+
 ## [1.8.1] - 2026-12-21
 
 ### Changed
@@ -620,6 +627,7 @@ Start of Go version
 [Semantic Versioning]: http://semver.org
 [Keep a Changelog]: http://keepachangelog.com
 [Unreleased]: https://github.com/philhanna/pinochle/compare/1.8.1..HEAD
+[1.8.2]: https://github.com/philhanna/pinochle/compare/1.8.1..1.8.2
 [1.8.1]: https://github.com/philhanna/pinochle/compare/1.8.0..1.8.1
 [1.8.0]: https://github.com/philhanna/pinochle/compare/1.7.3..1.8.0
 [1.7.3]: https://github.com/philhanna/pinochle/compare/1.7.2..1.7.3
