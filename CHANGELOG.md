@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog].
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-21
+
+### Changed
+- requirements.md documents the per-seat Can continue permission
+  (FR-7b, UI-19a)
+- Fixed the changelog compare links
+
 ## [1.8.0] - 2026-12-21
 
 ### Added
@@ -612,7 +619,8 @@ Start of Go version
 
 [Semantic Versioning]: http://semver.org
 [Keep a Changelog]: http://keepachangelog.com
-[Unreleased]: https://github.com/philhanna/pinochle/compare/1.8.0..HEAD
+[Unreleased]: https://github.com/philhanna/pinochle/compare/1.8.1..HEAD
+[1.8.1]: https://github.com/philhanna/pinochle/compare/1.8.0..1.8.1
 [1.8.0]: https://github.com/philhanna/pinochle/compare/1.7.3..1.8.0
 [1.7.3]: https://github.com/philhanna/pinochle/compare/1.7.2..1.7.3
 [1.7.2]: https://github.com/philhanna/pinochle/compare/1.7.1..1.7.2
