@@ -512,8 +512,8 @@ function summaryPanel(state: GameState): HTMLElement {
 
   const table = document.createElement("table");
   table.innerHTML =
-    "<thead><tr><th>Team</th><th>Meld</th><th>Cards</th><th>Last</th>"
-    + "<th>Round</th><th>Applied</th><th>Score</th></tr></thead>";
+    "<thead><tr><th>Team</th><th>Previous</th><th>Meld</th><th>Cards</th>"
+    + "<th>Last trick</th><th>Round</th><th>Applied</th><th>New score</th></tr></thead>";
   const body = document.createElement("tbody");
   for (const row of summaryRows(state)) {
     const tr = document.createElement("tr");
@@ -521,7 +521,7 @@ function summaryPanel(state: GameState): HTMLElement {
       tr.className = "bid-team";
     }
     for (const value of [
-      row.name, row.meld, row.cardPoints, row.lastTrickBonus,
+      row.name, row.previousScore, row.meld, row.cardPoints, row.lastTrickBonus,
       row.roundTotal, row.pointsApplied, row.cumulativeScore,
     ]) {
       const td = document.createElement("td");

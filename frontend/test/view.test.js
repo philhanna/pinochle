@@ -187,6 +187,7 @@ test("the round summary reports the contract's fate (FR-66)", () => {
   const rows = summaryRows(made);
   assert.equal(rows[0].bid, true);
   assert.equal(rows[0].cardPoints, 170);
+  assert.equal(rows[0].previousScore, rows[0].cumulativeScore - rows[0].pointsApplied);
   assert.equal(rows[1].bid, false);
 });
 

@@ -413,7 +413,8 @@ Two kinds of waiting stop the game:
   Trick points are zero when the team took no trick; they are also zero for a
   team whose tricks held only Jacks and Nines and did not include the last.
 - **FR-65** Cumulative scores may go negative.
-- **FR-66** After each round the system shall display, for both teams: meld,
+- **FR-66** After each round the system shall display, for both teams: the
+  previous score, meld,
   card points, last-trick bonus, round total, the points actually applied, and
   the new cumulative score; and shall state whether the auction-winning team
   made the contract, went set, or tossed it in. At a table with a human seat

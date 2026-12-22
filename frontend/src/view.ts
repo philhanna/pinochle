@@ -165,6 +165,7 @@ export function meldIsExposed(state: GameState): boolean {
 export interface SummaryRow {
   teamId: string;
   name: string;
+  previousScore: number;
   meld: number;
   cardPoints: number;
   lastTrickBonus: number;
@@ -183,6 +184,8 @@ export function summaryRows(state: GameState): SummaryRow[] {
   return summary.teams.map((team) => ({
     teamId: team.teamId,
     name: state.teams.find((t) => t.teamId === team.teamId)?.name ?? team.teamId,
+    // The score going into the round: the new total less what was applied.
+    previousScore: team.cumulativeScore - team.pointsApplied,
     meld: team.meld,
     cardPoints: team.cardPoints,
     lastTrickBonus: team.lastTrickBonus,
